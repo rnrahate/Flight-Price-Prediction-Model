@@ -2,15 +2,6 @@
 
 This project is a flight price prediction model that predicts the price of a flight based on various features like airline, source, destination, date, and duration. The model is deployed as a web application using Streamlit.
 
-## 🚀 Live Demo
-
-[Insert a link to the live demo if you have one]
-
-## 📸 Screenshots
-
-![App Screenshot](https://i.imgur.com/YOUR_SCREENSHOT_URL.png)  
-*(Please replace with a real screenshot of your application)*
-
 ## ✨ Features
 
 *   **Flight Price Prediction:** Predicts the price of a flight with high accuracy.
