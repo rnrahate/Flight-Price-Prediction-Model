@@ -1,0 +1,46 @@
+Airline,Source,Destination,Total_Stops,Duration_in_hours,Dep_Hr,Dep_min,Arrival_Hr,Arrival_min
+Air Asia,Banglore,Delhi,0,2.806338028169014,23,55,2,45
+Air Asia,Banglore,New Delhi,0,2.7916666666666665,5,50,8,40
+Air Asia,Delhi,Cochin,1,10.064583333333333,16,45,7,25
+Air Asia,Kolkata,Banglore,0,5.3133333333333335,22,50,22,30
+Air India,Banglore,Delhi,0,2.792361111111111,10,0,12,45
+Air India,Banglore,New Delhi,1,16.21619496855346,8,50,23,55
+Air India,Chennai,Kolkata,0,2.25,11,40,13,55
+Air India,Delhi,Cochin,2,18.79306113342258,5,0,19,15
+Air India,Kolkata,Banglore,2,17.31787109375,9,0,23,15
+Air India,Mumbai,Hyderabad,0,5.946078431372548,6,30,20,25
+GoAir,Banglore,Delhi,0,2.8345410628019323,7,45,10,40
+GoAir,Banglore,New Delhi,0,3.1770833333333335,7,45,10,35
+GoAir,Delhi,Cochin,1,6.74451754385965,7,25,19,35
+GoAir,Kolkata,Banglore,1,7.29,16,40,0,15
+IndiGo,Banglore,Delhi,0,2.8624772313296907,18,30,21,50
+IndiGo,Banglore,New Delhi,0,3.3582802547770703,16,30,21,20
+IndiGo,Chennai,Kolkata,0,2.3591485507246377,7,35,10,35
+IndiGo,Delhi,Cochin,1,8.549172576832152,7,35,1,30
+IndiGo,Kolkata,Banglore,0,3.2159176029962544,15,15,0,5
+IndiGo,Mumbai,Hyderabad,0,1.5225340136054424,6,5,7,40
+Jet Airways,Banglore,Delhi,0,2.9612612612612614,15,10,22,45
+Jet Airways,Banglore,New Delhi,1,13.364433811802233,8,55,10,25
+Jet Airways,Delhi,Cochin,1,17.188051702395963,19,0,4,25
+Jet Airways,Kolkata,Banglore,1,15.950305201698512,20,30,4,35
+Jet Airways,Mumbai,Hyderabad,0,2.441019786910198,19,20,4,50
+Jet Airways Business,Banglore,New Delhi,1,5.5,5,45,10,25
+Jet Airways Business,Delhi,Cochin,2,8.333333333333334,20,5,4,25
+Multiple carriers,Delhi,Cochin,1,10.429487179487179,7,0,19,0
+Multiple carriers Premium economy,Delhi,Cochin,1,10.108974358974358,6,0,15,0
+SpiceJet,Banglore,Delhi,0,2.8047445255474455,9,30,12,20
+SpiceJet,Banglore,New Delhi,0,3.7954545454545454,9,35,12,30
+SpiceJet,Chennai,Kolkata,0,2.310546875,8,45,10,5
+SpiceJet,Delhi,Cochin,1,5.135057471264368,8,45,22,15
+SpiceJet,Kolkata,Banglore,0,3.1780555555555554,6,55,9,40
+SpiceJet,Mumbai,Hyderabad,0,1.5259562841530054,5,45,0,15
+Trujet,Mumbai,Hyderabad,1,3.25,13,5,16,20
+Vistara,Banglore,Delhi,0,2.7449109414758275,7,0,9,35
+Vistara,Banglore,New Delhi,0,5.37962962962963,6,0,0,35
+Vistara,Chennai,Kolkata,0,2.2848837209302326,7,5,9,20
+Vistara,Delhi,Cochin,0,3.138888888888889,14,0,17,50
+Vistara,Kolkata,Banglore,1,19.080601092896174,7,10,20,20
+Vistara,Mumbai,Hyderabad,1,17.217391304347824,8,45,9,55
+Vistara Premium economy,Banglore,Delhi,0,2.8333333333333335,11,30,14,20
+Vistara Premium economy,Banglore,New Delhi,0,2.5833333333333335,16,0,18,35
+Vistara Premium economy,Chennai,Kolkata,0,2.25,7,5,9,20
