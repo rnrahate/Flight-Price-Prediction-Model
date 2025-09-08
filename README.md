@@ -9,6 +9,11 @@ This project is a flight price prediction model that predicts the price of a fli
 *   **Data Visualization:** Visualizes the flight route and price comparisons.
 *   **Real-time Predictions:** Get instant flight price predictions.
 
+## 📸 App Preview
+
+![App Screenshot 1](images/screenshot_1.png)
+![App Screenshot 2](images/screenshot_1.png)
+
 ## 🛠️ Tools Used
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
