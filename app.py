@@ -103,15 +103,22 @@ st.markdown("""
 # Load models and data
 @st.cache_data
 def load_models_and_data():
-    BASE_DIR = r"C:\Users\Asus\Documents\Programming Files\Python\Flight-Price-Prediction Model\models"
-    
     try:
-        model = joblib.load(os.path.join(BASE_DIR, 'flight_rf_model.pkl'))
-        scaler = joblib.load(os.path.join(BASE_DIR, 'flight_scaler.pkl'))
-        encoder = joblib.load(os.path.join(BASE_DIR, 'flight_encoder.pkl'))
-        summary = pd.read_csv(os.path.join('flight_summary.csv'))
-        feature_names = joblib.load(os.path.join(BASE_DIR, 'flight_feature_names.pkl'))
+        # Get the base directory relative to this script
+        BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+        MODELS_DIR = os.path.join(BASE_DIR, "models")
+
+        # Load model and preprocessing objects
+        model = joblib.load(os.path.join(MODELS_DIR, "flight_rf_model.pkl"))
+        scaler = joblib.load(os.path.join(MODELS_DIR, "flight_scaler.pkl"))
+        encoder = joblib.load(os.path.join(MODELS_DIR, "flight_encoder.pkl"))
+        feature_names = joblib.load(os.path.join(MODELS_DIR, "flight_feature_names.pkl"))
+
+        # Load CSV (assuming it’s in the project root alongside app.py)
+        summary = pd.read_csv(os.path.join(BASE_DIR, "flight_summary.csv"))
+
         return model, scaler, encoder, summary, feature_names, True
+
     except Exception as e:
         st.error(f"Error loading models: {e}")
         return None, None, None, None, None, False
