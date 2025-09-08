@@ -14,6 +14,11 @@ This project is a flight price prediction model that predicts the price of a fli
 ![App Screenshot 1](images/Screenshot_1.png)
 ![App Screenshot 2](images/Screenshot_2.png)
 
+## App Link (Deployed on Streamlit)
+
+https://rnrahate-flight-price-prediction-model-app-momdgy.streamlit.app/
+
+
 ## 🛠️ Tools Used
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
