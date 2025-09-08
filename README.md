@@ -11,8 +11,8 @@ This project is a flight price prediction model that predicts the price of a fli
 
 ## 📸 App Preview
 
-![App Screenshot 1](images/screenshot_1.png)
-![App Screenshot 2](images/screenshot_1.png)
+![App Screenshot 1](images/Screenshot_1.png)
+![App Screenshot 2](images/Screenshot_2.png)
 
 ## 🛠️ Tools Used
 
