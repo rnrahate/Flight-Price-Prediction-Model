@@ -5,7 +5,6 @@ import os
 from datetime import datetime, timedelta
 import plotly.express as px
 import plotly.graph_objects as go
-from plotly.subplots import make_subplots
 import numpy as np
 
 # Page configuration
@@ -169,7 +168,8 @@ st.sidebar.markdown("""
 airline_options = list(encoder.categories_[0])
 source_options = list(encoder.categories_[1])
 destination_options = list(encoder.categories_[2])
-additional_info_options = list(encoder.categories_[3])
+# remove options that contain 'info' (like "No info")
+additional_info_options = [opt for opt in encoder.categories_[3] if "info" not in str(opt).lower()]
 
 # Sidebar inputs with enhanced styling
 with st.sidebar:
@@ -207,17 +207,30 @@ with col1:
     # Flight route visualization
     st.markdown("### 🗺️ Flight Route")
     
-    # Create a simple route visualization
+    # Determine total_stops for the selected combination (default to 1)
+    row_for_route = summary[
+        (summary['Airline'] == airline) & 
+        (summary['Source'] == source) & 
+        (summary['Destination'] == destination)
+    ]
+    if not row_for_route.empty:
+        total_stops_route = int(row_for_route['Total_Stops'].values[0])
+    else:
+        total_stops_route = 1
+
+    # Build stops labels
+    stops = [f"Stop {i+1}" for i in range(total_stops_route - 1)] if total_stops_route > 1 else []
+    labels = [f'📍 {source}'] + stops + [f'🎯 {destination}']
+    x_positions = np.linspace(0, 1, len(labels))
+
     fig_route = go.Figure()
-    
-    # Add route line (simplified)
     fig_route.add_trace(go.Scatter(
-        x=[0, 1], y=[0.5, 0.5],
+        x=x_positions, y=[0.5] * len(labels),
         mode='lines+markers+text',
         line=dict(color='#4CAF50', width=8),
-        marker=dict(size=[20, 20], color=['#FF6B6B', '#4ECDC4']),
-        text=[f'📍 {source}', f'🎯 {destination}'],
-        textposition=['middle left', 'middle right'],
+        marker=dict(size=20, color=['#FF6B6B'] + ['#FFD700'] * (len(labels)-2) + ['#4ECDC4']),
+        text=labels,
+        textposition='top center',
         textfont=dict(size=16, color='#2c3e50'),
         showlegend=False
     ))
@@ -252,7 +265,7 @@ with col2:
     else:
         st.info("No historical data for this route")
 
-# Get flight details from summary
+# Get flight details from summary for precise values
 row = summary[
     (summary['Airline'] == airline) &
     (summary['Source'] == source) &
@@ -369,26 +382,33 @@ with col2:
             # Price comparison chart
             st.markdown("### 📈 Price Analysis")
             
-            # Generate some example prices for comparison
+            # Use historical stats for comparison; guard missing Price column
+            if 'Price' in summary.columns:
+                min_hist = float(summary['Price'].min())
+                avg_hist = float(summary['Price'].mean())
+                max_hist = float(summary['Price'].max())
+            else:
+                min_hist = prediction * 0.7
+                avg_hist = prediction
+                max_hist = prediction * 1.5
+
             price_ranges = {
-                'Economy': prediction * 0.8,
-                'Your Selection': prediction,
-                'Business': prediction * 1.5,
-                'First Class': prediction * 2.2
+                'Your Selection': float(prediction),
+                'Min Historical': min_hist,
+                'Average Historical': avg_hist,
+                'Max Historical': max_hist
             }
             
             fig_price = px.bar(
                 x=list(price_ranges.keys()),
                 y=list(price_ranges.values()),
-                color=list(price_ranges.values()),
-                color_continuous_scale='viridis',
-                title="Price Comparison Across Classes"
+                title="Price Comparison"
             )
             
             fig_price.update_layout(
                 height=400,
                 showlegend=False,
-                xaxis_title="Flight Class",
+                xaxis_title="Category",
                 yaxis_title="Price (₹)"
             )
             
